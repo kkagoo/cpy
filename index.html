@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CorePower Yoga | Her Health Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #2D7D8A;
+  --teal-light: #E8F4F6;
+  --forest: #2C4A3E;
+  --off-white: #F7F4EF;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --rule: #E0DDD8;
+  --warm: #C17F3A;
+  --warm-light: #FDF3E7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--off-white);
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.75;
+}
+.site-header {
+  padding: 24px 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.site-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.hero {
+  max-width: 780px;
+  margin: 72px auto 56px;
+  padding: 0 40px;
+}
+.post-title {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.post-deck {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-style: italic;
+  border-left: 3px solid var(--warm);
+  padding-left: 20px;
+  margin-bottom: 32px;
+}
+.divider {
+  max-width: 780px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+  border-top: 1px solid var(--rule);
+}
+.body {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+.prose p { margin-bottom: 1.5em; color: var(--ink); }
+.prose p:last-child { margin-bottom: 0; }
+.section-head { margin: 56px 0 24px; }
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--warm);
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+.section-head h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.pull-quote {
+  border-left: 3px solid var(--warm);
+  padding: 16px 0 16px 24px;
+  margin: 40px 0;
+}
+.pull-quote p {
+  font-family: 'Lora', serif;
+  font-size: 21px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--forest);
+  margin: 0;
+}
+.finding {
+  background: white;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--warm);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 32px 0;
+}
+.finding-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--warm);
+  margin-bottom: 8px;
+}
+.finding-hed {
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.finding-body {
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.ops-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 32px 0;
+}
+.ops-card {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 20px;
+}
+.ops-card .o-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.ops-card .o-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.ops-card .o-body {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.tension-box {
+  background: var(--warm-light);
+  border: 1px solid #E8C98A;
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 40px 0;
+}
+.tension-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--warm);
+  margin-bottom: 12px;
+}
+.tension-body {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--forest);
+}
+.conclusion {
+  border-top: 2px solid var(--ink);
+  padding-top: 40px;
+  margin-top: 64px;
+}
+.conclusion-hed {
+  font-family: 'Sora', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.footnote {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .ops-grid { grid-template-columns: 1fr; }
+  .hero, .body, .divider { padding-left: 20px; padding-right: 20px; }
+  .site-header { padding: 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-name">Her Health Stack</div>
+</header>
+
+<div class="hero">
+  <h1 class="post-title">CorePower Yoga:<br>A Product Teardown</h1>
+  <div class="post-deck">I went for the flexibility. I stayed because I kept finding more than I expected. Then I could not stop noticing how tightly the whole thing was run.</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="body">
+
+  <div class="prose">
+    <p>Coach T had been telling me to try yoga for months. I kept saying yes and meaning later. She finally invited me to a CorePower class herself, which meant I had no excuse left.</p>
+    <p>I went expecting meditation. Maybe some stretching. A break from the intensity I bring to strength training. What I found was a full fitness class that was nothing like I expected. I went every day of my free trial week to make the most of it. The focus in those first sessions was on breathing and surviving the class. A lot of the teachers say yoga is primarily a one-hour breathing class, and that landed for me. It made me pay attention to something I had never thought about in training before. I went back the following week.</p>
+    <p>I also showed up to my first class in a full sleeve shirt. Everyone else was in minimal kit. I did not know how hot it would get. Nobody said anything, which in retrospect was kind.
+    </p><p>That was several months ago. I now plan parts of my week around the teachers I like. I show up early to talk to them. They know what I am working through. They are in the trenches with me in the way that good coaches are, which is to say, they know enough about my life to give guidance that actually lands.</p>
+    <p>At some point I started noticing how much of the experience is built on purpose. The more I liked CorePower as a member, the more I wanted to understand how the thing actually worked.</p>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <h2>What CorePower is, exactly</h2>
+  </div>
+
+  <div class="prose">
+    <p>CorePower is one of the largest yoga studio chains in the United States, with locations across more than 20 states. It was founded in Denver in 2002 and built an athlete-friendly version of yoga: heated rooms, vigorous sequences, and clearly defined levels. C1 for beginners, C2 for intermediate, C3 for advanced practitioners.</p>
+    <p>The brand moved most franchise locations to corporate ownership just before COVID. When the pandemic hit, CorePower absorbed the losses directly. Studios closed. The company contracted. The austerity that shows up in public reviews and compensation data from that period reflects a business in survival mode, not a business at steady state.</p>
+    <p>I say all that because it matters for how you read what follows. Some of what looks like intentional design probably is. Some of it is what happens when a business survives something hard and does not fully recover the overhead it cut.</p>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <h2>The operational model: what I noticed as a user</h2>
+  </div>
+
+  <div class="prose">
+    <p>What follows is what I noticed as a member, not a financial analysis. I have not seen the numbers. I have attended multiple times a week for several months across different locations. Everything here is visible from the inside.</p>
+  </div>
+
+  <div class="ops-grid">
+    <div class="ops-card">
+      <div class="o-label">Staffing</div>
+      <div class="o-title">Minimal front desk, by design</div>
+      <div class="o-body">If you are five minutes late, there may be no one to let you in. The teacher has started the class and the door is locked. This is not a staffing gap. It is a signal: the class is the product, and it starts on time.</div>
+    </div>
+    <div class="ops-card">
+      <div class="o-label">Behaviour design</div>
+      <div class="o-title">The $15 fine</div>
+      <div class="o-body">Sign up and no-show, even as a paying member, and you pay $15. Cancel on time and you pay nothing. The incentive structure enforces good behaviour without requiring staff to manage it. At Google Ads scale, I know what it costs to build systems that change user behaviour. CorePower did it with one line in the terms.</div>
+    </div>
+    <div class="ops-card">
+      <div class="o-label">Space utilisation</div>
+      <div class="o-title">Rooms run full</div>
+      <div class="o-body">At the locations and times I attend, classes run close to full. The progression from C1 to C3 keeps members moving rather than plateauing, which seems to distribute attendance across levels. Whether that is by design or just how it works out, I cannot say.</div>
+    </div>
+    <div class="ops-card">
+      <div class="o-label">Retail</div>
+      <div class="o-title">Lululemon on the shelves, nobody selling it</div>
+      <div class="o-body">Top brands are stocked. Nobody is ever trying to sell you anything. The retail does not feel like a revenue play from the inside, which is probably the point. Whether that is deliberate brand discipline or just good experience design, the effect is the same: you never feel like a wallet.</div>
+    </div>
+    <div class="ops-card">
+      <div class="o-label">Scheduling</div>
+      <div class="o-title">Peak hours, packed rooms</div>
+      <div class="o-body">Classes cluster around mornings, lunch, and evenings, the natural breaks in a working professional's day. Instructors teach across multiple nearby locations, capped at around two classes per day. Room utilisation at peak times is close to full.</div>
+    </div>
+    <div class="ops-card">
+      <div class="o-label">Pipeline</div>
+      <div class="o-title">Teacher training as revenue and talent</div>
+      <div class="o-body">Three teacher training cohorts per year. At a few thousand dollars per trainee, the training generates meaningful revenue. It also builds the instructor pipeline from within the community. One programme does two jobs simultaneously.</div>
+    </div>
+    <div class="ops-card">
+      <div class="o-label">Community labour</div>
+      <div class="o-title">The SET programme</div>
+      <div class="o-body">Studio Experience Team members volunteer around six hours a month to clean and maintain the studio in exchange for discounted membership. It keeps overhead low, but more interestingly it makes membership accessible to people who might otherwise find the price a barrier. Someone who spends six hours a month in the studio is not leaving. The programme does three things at once: covers maintenance, deepens community, and solves a price access problem without discounting the product.</div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    <p>The $15 fee, the locked door, the training pipeline, the SET programme. These look like separate decisions. But they point in the same direction: fewer people needed to keep the whole thing running, and more of the work done by people who already want to be there.</p>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <h2>The instructor is a large part of the product</h2>
+  </div>
+
+  <div class="prose">
+    <p>What matters most is that the teachers actually care about the practice.</p>
+    <p>The teachers I love have been practising yoga for ten years or more. They still take classes with their own teachers. They talk about the lineage of what they do and why. They show up differently than someone who learned yoga in order to teach it. That difference is why I plan my week around their schedules.</p>
+    <p>They do not need much of a loyalty programme. The instructors are the thing you come back for. The relationship between a student and a teacher they trust is something no app or email sequence can manufacture. Every time I show up early to talk to a teacher about what I am working on, that is retention that cost the business nothing except the decision to hire people who genuinely care about the practice.</p>
+    <p>The substitution model works because of the same underlying principle. When a teacher subs, the substitute is always respectful of the class and the community that has formed around it. The sub culture is generous rather than competitive. People who have practised for years understand that the practice is bigger than any individual teacher. It shows in how they treat each other.</p>
+  </div>
+
+  <div class="finding">
+    <div class="finding-label">The retention mechanism</div>
+    <div class="finding-hed">Not a performance. A practice.</div>
+    <div class="finding-body">CorePower does not sell you a result. Each class is not a performance to be judged but a practice to be continued. What keeps me coming back is less the outcome than the feeling that I am becoming the kind of person who shows up. CorePower seems to understand that, and leans into it.</div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <h2>The tension in the model</h2>
+  </div>
+
+  <div class="prose">
+    <p>I talked to some of the teachers I know before writing this. I wanted to understand their experience, not just observe the business from the outside.</p>
+    <p>The picture they described is complicated. Compensation data for yoga instructors is messy and self-reported figures vary widely. Across the sources I checked and the conversations I had, CorePower tends to sit on the lower end for large studio chains in California, where cost of living makes the gap feel more pronounced. Most teachers I spoke to have a second job. Running a household in the Bay Area on yoga instructor income alone is not realistic for most people, and they know it.</p>
+    <p>The COVID period made things harder. When the franchise-to-corporate conversion happened just before the pandemic, CorePower absorbed losses that would previously have been distributed across franchise owners. The austerity that followed was real and the compensation data from that period reflects it. The teachers I spoke to said the company had made some compensation adjustments recently. The gap to market has not closed, but a few of them noticed the direction had shifted.</p>
+    <p>Retention varies by market. The Bay Area may be a harder case than most given what it costs to live here. The teachers who stay, and some have stayed for many years, do so because they genuinely love the practice and have found something real in the CorePower community. That is not a story CorePower invented to justify the pay structure. It is what the teachers themselves said. But it does not make the pay gap disappear, and they know that too.</p>
+    <p>The word unionising came up more than once. Nobody had a clear answer on whether it made sense, but the fact that people are talking about it tells you the compensation question is not settled.</p>
+  </div>
+
+  <div class="tension-box">
+    <div class="tension-label">The honest version</div>
+    <div class="tension-body">The lean model works in part because instructor pay sits below the California market average. CorePower's counter-argument is volume, credential, and community, and clearly it works for the teachers who stay. Any organisation that tries to replicate this model needs to ask whether their own version of "community and credential" is genuinely compelling, or just a story told to justify modest compensation. The teachers I spoke to have asked themselves that question. Their answers were not all the same.</div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">05</div>
+    <h2>What any organisation can take from this</h2>
+  </div>
+
+  <div class="prose">
+    <p>The $15 fine changes behaviour without requiring anyone to manage it. The locked door protects the product without a customer service escalation. The teacher training pipeline converts customers into employees while generating revenue in the process. The instructor-as-practitioner hiring model creates relationships that no CRM can replicate.</p>
+    <p>That part only works if people trust the room.</p>
+    <p>The unresolved question is the compensation one. An organisation that builds its model on people who love the work enough to accept below-market pay is building on a foundation that can shift. The teacher training pipeline keeps producing new instructors. The question of whether that pipeline is genuinely compelling or functionally a moat against instructor leverage is one I cannot answer from the outside. The teachers I spoke to are still working it out themselves.</p>
+  </div>
+
+  <div class="conclusion">
+    <div class="conclusion-hed">What it gave me that I did not expect</div>
+    <div class="prose">
+      <p>I went for the flexibility. I found a class that humbled me and kept me coming back. Early on I fell on my face doing a squat and curl while everyone around me held the pose steady. I started giggling. Nobody laughed. I did not know then how basic that pose was. I know now, which is its own kind of progress.</p>
+      <p>I found teachers who know my name and remember what I told them last week. I found a community of people who are not there to perform but to practice.</p>
+      <p>I also found a business worth thinking about, even though the compensation piece is still messy. The fee, the locked door, the teachers who actually care about the practice. Most of the overhead takes care of itself, or gets pushed onto someone else. That feels like the point.</p>
+      <p>I was getting stronger for a while and then hit a plateau the way you do with most things. I still wonder about it. But I keep showing up.
+      </p><p>Coach T was right. She usually is.</p>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <p><strong>Disclosure.</strong> I am a paying CorePower member. All observations are from direct experience as a student. Compensation and pricing data sourced from ZipRecruiter, Indeed, Glassdoor, and Zippia, cross-referenced with conversations with current instructors. The corporate conversion and COVID context reflects information shared by teachers I spoke with directly. This is not a sponsored post.</p>
+  </div>
+
+</div>
+</body>
+</html>
